@@ -2,12 +2,18 @@ package com.workforce.ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
+import com.workforce.DBConnection;
 import com.workforce.services.CredentialService;
 import com.workforce.services.LogService;
 import com.workforce.ui.helpers.StyleHelper;
 
 public class Dashboard extends JFrame {
+
+    JLabel totalEmployeeLabel;
 
     public Dashboard() {
 
@@ -30,16 +36,13 @@ public class Dashboard extends JFrame {
         panel.setLayout(null);
 
         panel.setBounds(
-                330, 80, 340, 440
+                330, 50, 340, 520
         );
 
         panel.setBackground(
                 StyleHelper.panelColor()
         );
 
-        add(panel);
-
-        // PANEL BORDER
         panel.setBorder(
                 BorderFactory.createCompoundBorder(
 
@@ -54,6 +57,8 @@ public class Dashboard extends JFrame {
                         )
                 )
         );
+
+        add(panel);
 
         // TITLE
         JLabel title =
@@ -83,17 +88,42 @@ public class Dashboard extends JFrame {
         );
 
         welcomeLabel.setBounds(
-                75, 65, 220, 30
+                75, 60, 220, 30
         );
 
         panel.add(welcomeLabel);
+
+        // TOTAL EMPLOYEE LABEL
+        totalEmployeeLabel =
+                new JLabel();
+
+        totalEmployeeLabel.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        18
+                )
+        );
+
+        totalEmployeeLabel.setForeground(
+                new Color(52, 152, 219)
+        );
+
+        totalEmployeeLabel.setBounds(
+                70, 100, 250, 30
+        );
+
+        panel.add(totalEmployeeLabel);
+
+        // LOAD TOTAL EMPLOYEE
+        loadTotalEmployees();
 
         // ADD BUTTON
         JButton addBtn =
                 new JButton("Add Employee");
 
         addBtn.setBounds(
-                70, 130, 200, 45
+                70, 150, 200, 45
         );
 
         addBtn.setFont(
@@ -109,7 +139,7 @@ public class Dashboard extends JFrame {
                 new JButton("View Employees");
 
         viewBtn.setBounds(
-                70, 190, 200, 45
+                70, 210, 200, 45
         );
 
         viewBtn.setFont(
@@ -125,7 +155,7 @@ public class Dashboard extends JFrame {
                 new JButton("Change Password");
 
         passBtn.setBounds(
-                70, 250, 200, 45
+                70, 270, 200, 45
         );
 
         passBtn.setFont(
@@ -136,12 +166,28 @@ public class Dashboard extends JFrame {
 
         panel.add(passBtn);
 
+        // ATTENDANCE BUTTON
+        JButton attendanceBtn =
+                new JButton("Attendance");
+
+        attendanceBtn.setBounds(
+                70, 330, 200, 45
+        );
+
+        attendanceBtn.setFont(
+                StyleHelper.buttonFont()
+        );
+
+        StyleHelper.applyHover(attendanceBtn);
+
+        panel.add(attendanceBtn);
+
         // LOGOUT BUTTON
         JButton logoutBtn =
                 new JButton("Logout");
 
         logoutBtn.setBounds(
-                70, 310, 200, 45
+                70, 390, 200, 45
         );
 
         logoutBtn.setFont(
@@ -175,6 +221,13 @@ public class Dashboard extends JFrame {
 
         });
 
+        // ATTENDANCE ACTION
+        attendanceBtn.addActionListener(e -> {
+
+            new AttendanceFrame();
+
+        });
+
         // LOGOUT ACTION
         logoutBtn.addActionListener(e -> {
 
@@ -198,5 +251,39 @@ public class Dashboard extends JFrame {
         setLocationRelativeTo(null);
 
         setVisible(true);
+    }
+
+    // LOAD TOTAL EMPLOYEES
+    void loadTotalEmployees() {
+
+        try {
+
+            Connection con =
+                    DBConnection.getConnection();
+
+            Statement st =
+                    con.createStatement();
+
+            ResultSet rs =
+                    st.executeQuery(
+
+                            "SELECT COUNT(*) FROM employees"
+
+                    );
+
+            if (rs.next()) {
+
+                totalEmployeeLabel.setText(
+
+                        "Total Employees : "
+                                + rs.getInt(1)
+
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
     }
 }
