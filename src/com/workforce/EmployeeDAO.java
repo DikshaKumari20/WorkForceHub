@@ -85,5 +85,18 @@ public class EmployeeDAO {
             System.out.println("Employee Not Found!");
         }
     }
+
+    public void employeeCount() throws Exception {
+
+        Connection con = DBConnection.getConnection();
+
+        Statement st = con.createStatement();
+
+        ResultSet rs = st.executeQuery("SELECT COUNT(*) AS total FROM employees");
+
+        if (rs.next()) {
+            System.out.println("Total Employees: " + rs.getInt("total"));
+        }
+    }
 }
 

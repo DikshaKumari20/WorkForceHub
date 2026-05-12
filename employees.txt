@@ -1,0 +1,6 @@
+1 | Diksha | Developer | 30000.0
+2 | Honey  | Software Eng. | 800000.0
+3 | Ankur | Software engg. | 40000.0
+5 | Jaiswal Ji | Manager | 700000.0
+6 | Aditi | ICICI | 34000.0
+7 | Rekha | Manager | 60000.0
